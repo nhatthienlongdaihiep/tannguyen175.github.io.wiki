@@ -2,7 +2,7 @@
 
 Log User được ghi lại trong file Audit_*.log
 
-Quy trình ghi log đối với Trồng trọt như sau:
+# # # Quy trình ghi log đối với Trồng trọt như sau:
 -> Click Đạo Thảo Nhân -> Gửi Câu Hỏi -> User chọn đáp án trả lời.
 ----------------------------------------------------------------
 Quy trình ghi log đối với Khai khoáng + Hái dược
