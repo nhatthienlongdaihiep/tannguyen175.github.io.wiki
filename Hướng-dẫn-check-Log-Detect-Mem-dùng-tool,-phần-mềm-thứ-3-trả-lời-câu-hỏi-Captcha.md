@@ -1,5 +1,4 @@
-## Hướng dẫn check Log Detect Mem dùng tool, phần mềm thứ 3 trả lời câu hỏi Captcha
-(chỉ áp dụng cho Khai khoáng, Trồng trọt, Hái dược)
+### (chỉ áp dụng cho Khai khoáng, Trồng trọt, Hái dược)
 
 Log User được ghi lại trong file Audit_*.log
 
