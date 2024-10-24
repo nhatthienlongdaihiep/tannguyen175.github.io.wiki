@@ -1,31 +1,41 @@
 ### Hướng dẫn check Log Detect Mem dùng tool, phần mềm thứ 3 trả lời câu hỏi Captcha _(chỉ áp dụng cho Khai khoáng, Trồng trọt, Hái dược)_
 
+------------------------------------------------
+
 Log User được ghi lại trong file Audit_*.log
 
-Quy trình ghi log đối với Trồng trọt như sau
--> Click Đạo Thảo Nhân -> Gửi Câu Hỏi -> User chọn đáp án trả lời.
-----------------------------------------------------------------
-Quy trình ghi log đối với Khai khoáng + Hái dược
--> Gửi Câu Hỏi -> User chọn đáp án trả lời.
+Quy trình ghi log đối với Trồng trọt như sau:
+* _-> Click Đạo Thảo Nhân -> Gửi Câu Hỏi -> User chọn đáp án trả lời._
+
+Quy trình ghi log đối với Khai khoáng + Hái dược:
+* _-> Gửi Câu Hỏi -> User chọn đáp án trả lời._
+
+------------------------------------------------
 
 Diễn giải ý nghĩa từng dòng log trong file:
 
-* SEND_QUEST,3C343CEE,MapId=188,24 (-936412164)(T0=2024-10-22_14:55:44 T1=2541.9300)
+**SEND_QUEST,3C343CEE,MapId=188,24 (-936412164)(T0=2024-10-22_14:55:44 T1=2541.9300)**
 
 Nội dung này được ghi lại khi User khi click vào KK, TT, HD
+
 Game gửi câu hỏi captcha về cho User gồm các thông tin như sau:
 - 3C343CEE là mã nhân vật theo dạng HEX.
 - tại Map có Id là 188 ( ở đây 188 là Nga My Sơn ).
 - 24 là Id câu hỏi, cũng là thứ tự câu hỏi trong Sheet câu hỏi chống Auto.
 - T0 là thời gian gửi câu hỏi, cũng là thời gian bảng câu hỏi hiện lên trước màn hình Game của User.
 
-* CLICK_DTN,3C344396,MapId=186 (-928019462)(T0=2024-10-23_11:15:58 T1=75755.4500)
+------------------------------------------------
+
+**CLICK_DTN,3C344396,MapId=186 (-928019462)(T0=2024-10-23_11:15:58 T1=75755.4500)**
+
 Dòng log này có nghĩa là Khi Nhân vật click vào Đạo Thảo Nhân ở các map thành thị để chọn loại trồng trọt sớm hay muộn. Thông tin gửi kèm bao gồm:
 - 3C343CEE là mã nhân vật theo dạng HEX.
 - tại Map có Id là 188 ( ở đây 186 là Lâu Lan ).
 - T0 là thời gian Mem click vào Đạo Thảo Nhân.
 
-* ANSWER,3C342A3C,MapId=1,41,3,State=1 (-1104266017)(T0=2024-10-22_14:55:44 T1=2541.7180)
+------------------------------------------------
+
+**ANSWER,3C342A3C,MapId=1,41,3,State=1 (-1104266017)(T0=2024-10-22_14:55:44 T1=2541.7180)**
 
 Dòng này nghĩa là User click chọn đáp án để trả lời, bao gồm các thông tin
 - 3C343CEE | mã nhân vật theo dạng HEX.
@@ -33,6 +43,8 @@ Dòng này nghĩa là User click chọn đáp án để trả lời, bao gồm c
 - 41 | Id câu hỏi.
 - 3 | đáp án Mem đưa ra
 - State=1 | Kết quả trả về của Server ( State : 1 trả lời đúng | 0 trả lời sai | -1 trả lời quá nhanh )
+
+------------------------------------------------
 
 Để check xem Mem có dấu hiệu dùng tool hay không ?
 Cách 1: nhận biết Mem có nhiều lần trả lời câu hỏi quá nhanh hay không
