@@ -31,7 +31,7 @@ Game gửi câu hỏi captcha về cho User gồm các thông tin như sau:
 **CLICK_DTN,3C344396,MapId=186 (-928019462)(T0=2024-10-23_11:15:58 T1=75755.4500)**
 
 Dòng log này có nghĩa là Khi Nhân vật click vào Đạo Thảo Nhân ở các map thành thị để chọn loại trồng trọt sớm hay muộn. Thông tin gửi kèm bao gồm:
-- 3C343CEE là mã nhân vật theo dạng HEX.
+- 3C344396 là mã nhân vật theo dạng HEX.
 - tại Map có Id là 188 ( ở đây 186 là Lâu Lan ).
 - T0 là thời gian Mem click vào Đạo Thảo Nhân.
 
@@ -40,7 +40,7 @@ Dòng log này có nghĩa là Khi Nhân vật click vào Đạo Thảo Nhân ở
 **ANSWER,3C342A3C,MapId=1,41,3,State=1 (-1104266017)(T0=2024-10-22_14:55:44 T1=2541.7180)**
 
 Dòng này nghĩa là User click chọn đáp án để trả lời, bao gồm các thông tin
-- 3C343CEE | mã nhân vật theo dạng HEX.
+- 3C342A3C | mã nhân vật theo dạng HEX.
 - tại Map có Id là 1 ( ở đây 1 là Tô Châu ).
 - 41 | Id câu hỏi.
 - 3 | đáp án Mem đưa ra
