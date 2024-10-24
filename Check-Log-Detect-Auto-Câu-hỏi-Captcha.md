@@ -4,7 +4,7 @@
 
 Log User được ghi lại trong file Audit_*.log
 
-![](https://imgur.com/a/Wm79cuv)
+![Hinh](https://i.imgur.com/z9T69gm.png)
 
 Quy trình ghi log đối với Trồng trọt như sau:
 * _-> Click Đạo Thảo Nhân -> Gửi Câu Hỏi -> User chọn đáp án trả lời._
