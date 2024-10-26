@@ -49,10 +49,19 @@ Dòng này nghĩa là User click chọn đáp án để trả lời, bao gồm c
 ------------------------------------------------
 
 Để check xem Mem có dấu hiệu dùng tool hay không ?
-Cách 1: nhận biết Mem có nhiều lần trả lời câu hỏi quá nhanh hay không
+
+Cách 1: Nhận biết Mem có nhiều lần trả lời câu hỏi quá nhanh hay không
 - Check State=-1, nếu Mem có nhiều lần State=-1 liên tiếp ở những khoảng thời gian gần nhau thì chứng tỏ Tool đang trả lời thay Mem.
 
-Cách 2: nhận biết Mem có quá nhiều dòng log Click vào ĐTN liên tiếp ở những khoảng thời gian sát nhau
+Cách 2: Nhận biết Mem có quá nhiều dòng log Click vào ĐTN liên tiếp ở những khoảng thời gian sát nhau
 - Khoảng cách time log <= 1s, 2s : có nghĩa là Tool đang spam liên tục vào ĐTN để KS ruộng hoặc là tranh thủ chọn loại trồng trọt để nhanh trả lời câu hỏi
 
-Cách 3: khi nhận thấy log của Mem có nhiều lần Spam click vào ĐTN và xen kẻ là những lần trả lời quá nhanh khi State=-1 => Tool đang trả lời thay cho Mem
+Cách 3: Thời gian tính từ lúc mem click ĐTN đến lúc gửi câu hỏi nếu < 1s
+- ** SEND_QUEST,3C343A32,MapId=188,State=-1,23 (-936399876)(T0=2024-10-26_11:13:40 T1=4514.6890) **
+- Nếu có State=-1, có nghĩa là Mem click từ ĐTN đến lúc hiện bảng câu hỏi < 1s => thao tác quá nhanh, tool đang click thay cho mem
+
+Cách 4: Thời gian từ lúc hiện câu hỏi đến lúc Mem trả lời < 1s
+- ** ANSWER_REQUEST,3C342D4C,MapId=2,27,State=-1 (-576070846)(T0=2024-10-26_11:13:40 T1=4514.7060) **
+- State=-1 nghĩa là tool đang trả lời thay cho mem.
+
+Tổng hợp lại, khi nhận thấy log của Mem có nhiều lần Spam click vào ĐTN và xen kẻ là những lần trả lời quá nhanh khi State=-1 => Tool đang trả lời thay cho Mem
